@@ -1,0 +1,13 @@
+S3 Command examples:
+
+awslocal s3 mb s3://my-bucket
+
+awslocal s3 mb s3://heheawslocal s3 ls s3://my-bucket
+
+awslocal s3 rb s3://my-bucket --force
+
+awslocal s3 cp file.txt s3://my-bucket/file.txt
+
+awslocal s3 cp s3://my-bucket/file.txt ./file.txt
+
+awslocal s3 rm s3://my-bucket/file.txt

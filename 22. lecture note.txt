@@ -1,0 +1,31 @@
+Dockerfile
+
+FROM node:20-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm install
+
+COPY . .
+
+EXPOSE 3000
+
+CMD ["node", "server.js"]
+
+Build a docker image
+
+docker build -t my-expressjs-image:1.0 .
+
+Create lambda based on docker image
+
+awslocal lambda create-function \
+
+  --function-name my-lambda \
+
+  --package-type Image \
+
+  --code ImageUri=my-lambda-image \
+
+  --role arn:aws:iam::000000000000:role/lambda-role

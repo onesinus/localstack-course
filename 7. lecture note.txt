@@ -1,0 +1,7 @@
+To access Localstack health page and services listhttp://localhost:4566/
+
+http://localhost:4566/_localstack/health
+
+http://localhost:4566/hehe
+
+curl http://localhost:4566/health

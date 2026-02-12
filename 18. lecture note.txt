@@ -1,0 +1,41 @@
+awslocal sqs create-queue --queue-name sns-queue
+
+awslocal sqs get-queue-attributes \
+
+--queue-url http://localhost:4566/000000000000/sns-queue \
+
+--attribute-names QueueArn
+
+awslocal sns create-topic --name fanout-topic
+
+awslocal sns subscribe \
+
+--topic-arn arn:aws:sns:us-east-1:000000000000:fanout-topic \
+
+--protocol sqs \
+
+--notification-endpoint arn:aws:sqs:us-east-1:000000000000:sns-queue
+
+SNS Allow and publish to SQS
+
+awslocal sqs set-queue-attributes \
+
+--queue-url http://localhost:4566/000000000000/sns-queue \
+
+--attributes '{
+
+"Policy": "{\"Version\":\"2012-10-17\",\"Statement\":[{\"Effect\":\"Allow\",\"Principal\":\"*\",\"Action\":\"sqs:SendMessage\",\"Resource\":\"arn:aws:sqs:us-east-1:000000000000:sns-queue\",\"Condition\":{\"ArnEquals\":{\"aws:SourceArn\":\"arn:aws:sns:us-east-1:000000000000:fanout-topic\"}}}]}"
+
+}'
+
+awslocal sns publish \
+
+--topic-arn arn:aws:sns:us-east-1:000000000000:fanout-topic \
+
+--message "Fanout message!"
+
+SQS reads message from SNS
+
+awslocal sqs receive-message \
+
+--queue-url http://localhost:4566/000000000000/sns-queue

@@ -1,0 +1,3 @@
+awslocal sqs create-queue --queue-name my-queue
+
+awslocal sqs list-queues

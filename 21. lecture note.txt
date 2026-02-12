@@ -1,0 +1,15 @@
+To create function url
+
+awslocal lambda create-function-url-config \
+
+  --function-name simple-server \
+
+  --auth-type NONE
+
+awslocal lambda create-function-url-config \
+
+  --function-name hello-localstack \
+
+  --auth-type AWS_IAMTo delete function url
+
+ awslocal lambda delete-function-url-config --function-name=simple-server

@@ -1,0 +1,11 @@
+awslocal sqs receive-message \
+
+  --queue-url http://localhost:4566/000000000000/my-queue \
+
+  --wait-time-seconds 10
+
+awslocal sqs delete-message \
+
+  --queue-url http://localhost:4566/000000000000/my-queue \
+
+  --receipt-handle "<RECEIPT_HANDLE>"

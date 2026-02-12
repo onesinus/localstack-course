@@ -1,0 +1,25 @@
+awslocal sns create-topic --name my-topic
+
+awslocal sns list-topics
+
+awslocal sns subscribe \
+
+--topic-arn arn:aws:sns:us-east-1:000000000000:my-topic \
+
+--protocol email \
+
+--notification-endpoint test@example.com
+
+awslocal sns publish \
+
+--topic-arn arn:aws:sns:us-east-1:000000000000:my-topic \
+
+--message "Hello subscribers!"
+
+awslocal sns list-subscriptions
+
+awslocal sns unsubscribe \
+
+--subscription-arn <SUBSCRIPTION_ARN>
+
+

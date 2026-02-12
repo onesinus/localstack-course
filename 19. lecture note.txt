@@ -1,0 +1,45 @@
+1. Create an index.js file with this codes
+
+exports.handler = async (event) => {
+
+  return {
+
+    statusCode: 200,
+
+    body: JSON.stringify({
+
+      message: "Hello from LocalStack Lambda",
+
+      input: event
+
+    })
+
+  };
+
+};
+
+2. Create a zip file on index.js
+
+3. Copy .zip file to docker container
+
+docker cp simple-api/index.zip localstack:index.zip
+
+4. create lambda based on .zip file
+
+aws --endpoint-url=http://localhost:4566 lambda create-function \
+
+--function-name hello-localstack \
+
+--runtime nodejs18.x \
+
+--handler index.handler \
+
+--role arn:aws:iam::000000000000:role/lambda-role \
+
+--zip-file fileb://index.zip
+
+5. invoke lambda
+
+aws --endpoint-url=http://localhost:4566 lambda invoke \
+
+--function-name hello-localstack response.json

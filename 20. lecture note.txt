@@ -1,0 +1,27 @@
+Commands that you might need to copy and paste :)
+
+docker cp simple-server.zip localstack:server.zip
+
+docker exec -it localstack bash
+
+cd /
+
+In case we need to delete lambda function: 
+
+awslocal lambda delete-function --function-name simple-server
+
+aws --endpoint-url=http://localhost:4566 lambda create-function \
+
+--function-name simple-server \
+
+--runtime nodejs18.x \
+
+--handler server-js-for-lambda.handler \
+
+--role arn:aws:iam::000000000000:role/lambda-role \
+
+--zip-file fileb://server.zip
+
+aws --endpoint-url=http://localhost:4566 lambda invoke \
+
+--function-name simple-server list-bucket.json
